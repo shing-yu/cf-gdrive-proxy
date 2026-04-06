@@ -18,3 +18,24 @@
 2. **通过直链拼接**：直接构造以下 URL 进行下载或分享：
    ```text
    https://<你的-Worker-域名>/download?id=<文件ID>&export=download
+
+## English Version
+
+[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/shing-yu/cf-gdrive-proxy)
+
+A Google Drive file download proxy built on Cloudflare Workers. It helps you seamlessly proxy Google Drive download links, improving network access and providing a smoother download experience for large files.
+
+## ✨ Features
+
+* 🚀 **Auto-Bypass Warning Pages**: When encountering the "Google cannot scan this file for viruses" warning for large files, the Worker automatically parses and extracts the temporary token in the background. It then redirects the user (via HTTP 302) to start the download directly, achieving a **seamless bypass**.
+* 🎨 **Minimalist UI**: Accessing the root directory (`/`) provides a clean, text-free user interface. Just paste the Google Drive file ID and press Enter to trigger the download instantly.
+* ⚡️ **Global Acceleration**: Leverages Cloudflare's global edge network, natively supporting stream passthrough and resumable downloads (highly recommended to use with download managers like IDM or Aria2).
+
+## 💡 Usage
+
+Once deployed, you can download files in two ways:
+
+1. **Via the Web UI**: Visit your Worker's domain, paste the Google Drive file ID (e.g., `1KvMU9sy8fQKKmVKU5xf_u3Y2JZefe0kt`) into the central input box, and click the blue button or press Enter.
+2. **Via Direct Link**: Construct the following URL for direct downloading or sharing:
+   ```text
+   https://<YOUR_WORKER_DOMAIN>/download?id=<FILE_ID>&export=download
